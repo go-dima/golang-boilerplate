@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package boilerplate.v1;
+
+option go_package = "github.com/dimag/golang-boilerplate/api/gen;gen";
+
+import "google/protobuf/empty.proto";
+
+service BoilerplateService {
+  rpc Health(google.protobuf.Empty) returns (HealthResponse);
+  rpc Echo(EchoRequest) returns (EchoResponse);
+}
+
+message HealthResponse {
+  string status = 1;
+}
+
+message EchoRequest {
+  string message = 1;
+}
+
+message EchoResponse {
+  string message = 1;
+}
